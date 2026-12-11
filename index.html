@@ -48,9 +48,7 @@ form{display:grid;gap:10px}.fields{display:grid;grid-template-columns:1fr 1fr;ga
 </div>
 <div id="appContent"stlye="display:none;">
   <div style="texte-align:right;padding:10px20px;">
-    <button type="button" id="ChangerEmailButton">
-      Modifier l'adresse e-mail
-    </button>
+    <button type="button" onclick="ChangerEmailButton">Modifier l'adresse e-mail</button>
     <button type="button"id="logoutButton">Se déconnecter</button>
   </div>
   <header><div><div class="brand">⚗ LaboStock</div><div class="sub">Prototype local — gestion du laboratoire</div></div><span class="sub">Version de démonstration</span></header>
@@ -133,7 +131,6 @@ const $=id=>document.getElementById(id);
     'Demande envoyée ! Vérifie les e-mails de confirmation.'
   );
 }
-  $('changeEmailButton').onclick = changerEmail;
  $('loginButton').onclick = async () => {
   const email = $('loginEmail').value.trim();
   const password = $('loginPassword').value;
