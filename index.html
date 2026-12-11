@@ -48,6 +48,9 @@ form{display:grid;gap:10px}.fields{display:grid;grid-template-columns:1fr 1fr;ga
 </div>
 <div id="appContent"stlye="display:none;">
   <div style="texte-align:right;padding:10px20px;">
+    <button type="button" onclick="ChangerEmail()">
+      Modifier l'adresse e-mail
+    </button>
     <button type="button"id="logoutButton">Se déconnecter</button>
   </div>
   <header><div><div class="brand">⚗ LaboStock</div><div class="sub">Prototype local — gestion du laboratoire</div></div><span class="sub">Version de démonstration</span></header>
@@ -114,6 +117,22 @@ const SUPABASE_KEY='sb_publishable_Vhiopkbscd_5Um3GvZepYg_BTQS-k-J';
 const { createClient } = supabase;
 const db = createClient(SUPABASE_URL, SUPABASE_KEY);
 const $=id=>document.getElementById(id);
+  async function changerEmail() {
+  const nouvelEmail = prompt(
+    'Entre la nouvelle adresse e-mail de LaboStock :'
+  );
+  if (!nouvelEmail) return;
+  const { error } = await db.auth.updateUser({
+    email: nouvelEmail.trim()
+  });
+  if (error) {
+    alert('Erreur : ' + error.message);
+    return;
+  }
+  alert(
+    'Demande envoyée ! Vérifie les e-mails de confirmation.'
+  );
+}
  $('loginButton').onclick = async () => {
   const email = $('loginEmail').value.trim();
   const password = $('loginPassword').value;
